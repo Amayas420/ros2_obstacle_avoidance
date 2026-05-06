@@ -3,17 +3,17 @@
 ## 📌 Description
 
 Ce projet implémente un robot mobile autonome utilisant **ROS2** et **TurtleBot3** dans l’environnement **Gazebo**.
-Le robot est capable de détecter les obstacles et d’adapter son mouvement pour les éviter automatiquement.
+Le robot est capable de détecter les obstacles et d’éviter les collisions automatiquement.
 
 ---
 
 ## 🧰 Technologies utilisées
 
-* ROS2 (distribution Jazzy / Humble)
+* ROS2 (Jazzy / Humble)
 * TurtleBot3
 * Gazebo
-* Python (nœud ROS2)
-* Linux (Ubuntu)
+* Python
+* Ubuntu Linux
 
 ---
 
@@ -27,9 +27,9 @@ ws_mobile/
 │       │   └── avoid.py
 │       ├── package.xml
 │       └── setup.py
-├── build/        # ignoré (généré)
-├── install/      # ignoré (généré)
-├── log/          # ignoré (généré)
+├── build/
+├── install/
+├── log/
 ```
 
 ---
@@ -43,13 +43,13 @@ git clone https://github.com/mizanidounia888-dev/ws_mobile.git
 cd ws_mobile
 ```
 
-### 2. Compiler le workspace
+### 2. Compiler
 
 ```bash
 colcon build
 ```
 
-### 3. Sourcer ROS2
+### 3. Sourcer
 
 ```bash
 source install/setup.bash
@@ -59,7 +59,7 @@ source install/setup.bash
 
 ## 🚀 Lancer le projet
 
-### Terminal 1 — Lancer Gazebo
+### Terminal 1 — Gazebo
 
 ```bash
 cd ~/ws_mobile
@@ -69,9 +69,7 @@ export LIBGL_ALWAYS_SOFTWARE=1
 ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 ```
 
----
-
-### Terminal 2 — Lancer le nœud
+### Terminal 2 — Nœud robot
 
 ```bash
 cd ~/ws_mobile
@@ -79,31 +77,29 @@ source install/setup.bash
 ros2 run simple_robot avoid
 ```
 
----
-
 ### Terminal 3 — Vérification
 
 ```bash
 ros2 topic echo /cmd_vel
-````
+```
 
-
+---
 
 ## 🧠 Fonctionnement
 
-Le nœud `avoid.py` :
+Le script `avoid.py` :
 
-* Lit les données du capteur (Lidar)
-* Détecte les obstacles proches
-* Publie des commandes de vitesse (`/cmd_vel`)
-* Permet au robot de tourner ou avancer selon la situation
+* analyse les données du Lidar
+* détecte les obstacles proches
+* envoie des commandes de vitesse (`/cmd_vel`)
+* permet au robot d’éviter les collisions automatiquement
 
-
+---
 
 ## 📸 Résultat attendu
 
 * Le robot se déplace dans Gazebo
-* Il évite automatiquement les obstacles
-* Aucun contrôle manuel nécessaire
+* Il évite les obstacles
+* Fonctionnement autonome
 
 
